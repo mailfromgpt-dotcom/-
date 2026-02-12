@@ -1,0 +1,1661 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<title>Каталог агрегата</title>
+<style>
+:root{
+  --bg-deep-1:#03163f;
+  --bg-deep-2:#0a327f;
+  --bg-light-1:#d7e8ff;
+  --bg-light-2:#f3f8ff;
+  --panel:rgba(233,245,255,.44);
+  --panel-strong:rgba(244,250,255,.68);
+  --line:rgba(146,187,255,.44);
+  --line-soft:rgba(160,198,255,.24);
+  --line-input:rgba(112,165,255,.48);
+  --text:#0f214f;
+  --heading:#153d79;
+  --muted:#5b7098;
+  --inactive:#7e90b2;
+  --accent:#1a67ff;
+  --accent-2:#55b1ff;
+  --ok:#15b868;
+  --zero:#6e84ab;
+  --req:#9c4600;
+  --way:#1f91ff;
+  --sel:rgba(56,124,255,.20);
+  --hover:rgba(102,163,255,.16);
+  --r:16px;
+  --s-1:4px;
+  --s-2:8px;
+  --s-3:12px;
+  --s-4:16px;
+  --s-5:24px;
+  --right-cart-w:400px;
+  --fs-1:12px;
+  --fs-2:13px;
+  --fs-3:14px;
+  --fs-4:18px;
+  --fw-r:400;
+  --fw-m:500;
+  --fw-sb:600;
+  --shadow-card:0 20px 40px rgba(8,37,99,.15), inset 0 1px 0 rgba(255,255,255,.85);
+  --shadow-soft:0 10px 24px rgba(8,35,98,.11), inset 0 1px 0 rgba(255,255,255,.6);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:"Manrope","IBM Plex Sans","Noto Sans","Segoe UI",sans-serif;
+  font-size:var(--fs-2);
+  color:var(--text);
+  background:
+    radial-gradient(1200px 700px at 4% 12%,rgba(66,143,255,.32),transparent 62%),
+    radial-gradient(920px 640px at 76% 82%,rgba(136,216,255,.32),transparent 64%),
+    linear-gradient(124deg,#021236 0%,#093178 18%,#1b56a8 36%,#5e97d9 55%,#a9cdf2 76%,#dcecff 90%,#f3f8ff 100%);
+  overflow:hidden;
+  position:relative;
+}
+body::before,
+body::after{
+  content:"";
+  position:fixed;
+  pointer-events:none;
+  border-radius:50%;
+  opacity:.75;
+  z-index:-1;
+}
+body::before{
+  width:360px;
+  height:360px;
+  left:-80px;
+  bottom:-90px;
+  background:radial-gradient(circle at 32% 30%,rgba(150,237,255,.72),rgba(57,129,255,.06) 66%,transparent 74%);
+}
+body::after{
+  width:420px;
+  height:420px;
+  right:-130px;
+  top:-120px;
+  background:radial-gradient(circle at 68% 34%,rgba(105,181,255,.58),rgba(57,129,255,.08) 64%,transparent 72%);
+}
+button,input,select{font:inherit;color:inherit}
+button,input,select,table{letter-spacing:.01em}
+input::placeholder{color:rgba(87,112,154,.82)}
+:focus-visible{
+  outline:2px solid rgba(46,128,255,.62);
+  outline-offset:2px;
+}
+.app{
+  height:100%;
+  display:grid;
+  grid-template-rows:auto 1fr;
+  gap:var(--s-4);
+  padding:20px;
+}
+.topbar,
+.panel,
+.data-panel,
+.cart-panel,
+.box,
+.list,
+.cart-list,
+.stock-table,
+.bulk,
+.marker-menu{
+  border:1px solid var(--line);
+  background:linear-gradient(142deg,rgba(255,255,255,.68),rgba(219,236,255,.34));
+  box-shadow:var(--shadow-card);
+}
+.topbar{
+  border-radius:20px;
+  padding:12px 16px;
+  display:grid;
+  grid-template-columns:auto minmax(260px,520px) auto;
+  grid-template-rows:auto;
+  gap:10px 18px;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  animation:glassRise .68s cubic-bezier(.21,.91,.32,1) both;
+}
+.topbar::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(260px 70px at 10% 0,rgba(255,255,255,.55),transparent 68%),
+    linear-gradient(110deg,transparent 0 40%,rgba(255,255,255,.35) 52%,transparent 68%);
+  pointer-events:none;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.brand-mark{
+  width:26px;
+  height:26px;
+  border-radius:9px;
+  background:linear-gradient(145deg,rgba(65,160,255,.98),rgba(24,85,255,.95));
+  box-shadow:0 12px 20px rgba(21,84,220,.35), inset 0 1px 0 rgba(255,255,255,.65);
+}
+.brand h1{
+  margin:0;
+  font-family:"Space Grotesk","Manrope","Segoe UI",sans-serif;
+  font-size:34px;
+  font-weight:700;
+  line-height:1;
+  letter-spacing:-.02em;
+  color:#eff6ff;
+  text-shadow:0 3px 16px rgba(2,16,45,.34);
+}
+.topbar .search{
+  height:44px;
+  border-radius:999px;
+  padding:0 18px;
+  border:1px solid rgba(145,188,255,.58);
+  background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(228,241,255,.35));
+  box-shadow:var(--shadow-soft);
+}
+.topbar .search:focus{
+  border-color:rgba(49,129,255,.9);
+  background:linear-gradient(145deg,rgba(255,255,255,.85),rgba(233,244,255,.62));
+}
+.top-user{
+  display:flex;
+  align-items:center;
+  justify-self:end;
+  gap:10px;
+  color:#eaf3ff;
+  font-size:17px;
+  font-weight:var(--fw-m);
+  white-space:nowrap;
+  text-shadow:0 1px 8px rgba(2,18,49,.4);
+}
+.top-user .avatar{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:linear-gradient(145deg,#66b8ff 0%,#1f69ff 100%);
+  color:#f8fcff;
+  display:grid;
+  place-items:center;
+  font-size:15px;
+  font-weight:700;
+  border:1px solid rgba(198,231,255,.72);
+  box-shadow:0 8px 18px rgba(14,74,215,.32), inset 0 1px 0 rgba(255,255,255,.6);
+}
+.top-meta{
+  display:none;
+}
+.cache-inline,.section-inline{
+  font-size:var(--fs-1);
+  color:#d6e7ff;
+  white-space:nowrap;
+  text-shadow:0 1px 7px rgba(4,22,61,.5);
+}
+.section-inline:empty{display:none}
+.workspace{
+  min-height:0;
+  display:grid;
+  grid-template-columns:140px 42% 1fr;
+  grid-template-rows:minmax(0,1fr) 320px;
+  gap:var(--s-5);
+}
+.panel{
+  min-height:0;
+  border-radius:20px;
+}
+.sections,
+.left,
+.center,
+.right{
+  animation:glassRise .72s cubic-bezier(.21,.91,.32,1) both;
+}
+.sections{animation-delay:.08s}
+.left{animation-delay:.14s}
+.center{animation-delay:.2s}
+.right{animation-delay:.26s}
+.tabs,.qf{display:flex;gap:var(--s-2);flex-wrap:wrap}
+.tabs{
+  display:grid;
+  gap:var(--s-2);
+  align-content:start;
+}
+.qf{justify-content:flex-start}
+.btn,.tab,.chip{
+  height:36px;
+  border:1px solid rgba(145,186,255,.52);
+  border-radius:12px;
+  background:linear-gradient(145deg,rgba(255,255,255,.65),rgba(218,236,255,.34));
+  color:#103775;
+  padding:0 var(--s-3);
+  cursor:pointer;
+  font-size:var(--fs-2);
+  box-shadow:var(--shadow-soft);
+  transition:border-color .15s ease,background-color .15s ease,background-image .15s ease,box-shadow .15s ease,color .15s ease;
+}
+.tab{
+  width:100%;
+  text-align:left;
+  justify-content:flex-start;
+}
+.btn:hover,.tab:hover,.chip:hover{
+  border-color:rgba(103,163,255,.76);
+  background:linear-gradient(145deg,rgba(255,255,255,.84),rgba(226,240,255,.5));
+  box-shadow:0 8px 16px rgba(14,69,173,.16), inset 0 1px 0 rgba(255,255,255,.92);
+}
+.btn:active,.tab:active,.chip:active{
+  border-color:rgba(91,152,246,.84);
+  box-shadow:0 6px 12px rgba(14,69,173,.14), inset 0 1px 0 rgba(255,255,255,.9);
+}
+.btn.primary{
+  height:36px;
+  border-color:rgba(141,204,255,.84);
+  background:linear-gradient(145deg,rgba(36,124,255,.96),rgba(77,182,255,.9));
+  color:#f7fbff;
+  box-shadow:0 14px 24px rgba(20,89,223,.34), inset 0 1px 0 rgba(255,255,255,.45);
+}
+.btn.primary:hover{
+  border-color:rgba(180,226,255,.96);
+  background:linear-gradient(145deg,rgba(42,132,255,.98),rgba(95,193,255,.92));
+}
+.active{
+  background:linear-gradient(145deg,rgba(31,113,255,.95),rgba(84,183,255,.88)) !important;
+  border-color:rgba(180,225,255,.92) !important;
+  color:#f5fbff !important;
+  text-shadow:0 1px 0 rgba(6,25,62,.36);
+  box-shadow:0 0 0 1px rgba(176,221,255,.45), 0 0 18px rgba(38,121,255,.28), inset 0 1px 0 rgba(255,255,255,.42);
+  font-weight:var(--fw-m);
+}
+.sections{
+  padding:var(--s-3);
+  display:grid;
+  grid-template-rows:auto 1fr;
+  gap:var(--s-2);
+  min-height:0;
+}
+.sections .tabs{gap:10px}
+.sections .tab{
+  height:42px;
+  border-radius:12px;
+  font-weight:var(--fw-m);
+}
+.sections .tab.active{
+  border-color:rgba(176,221,255,.95) !important;
+}
+.sections h2{
+  font-size:var(--fs-2);
+  font-weight:var(--fw-sb);
+}
+.left,.center{
+  padding:var(--s-4);
+  display:grid;
+  gap:var(--s-4);
+  min-height:0;
+}
+.left{grid-template-rows:auto auto auto minmax(0,1fr) auto}
+.center{grid-template-rows:auto auto 1fr}
+.right{
+  min-height:0;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--right-cart-w);
+  gap:var(--s-2);
+  align-items:stretch;
+}
+.sections{grid-column:1;grid-row:1 / 3}
+.left{grid-column:2;grid-row:1 / 3}
+.center{grid-column:3;grid-row:1}
+.center{
+  isolation:isolate;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+  background:linear-gradient(142deg,rgba(244,251,255,.74),rgba(190,223,255,.34));
+}
+.right{grid-column:3;grid-row:2}
+h2{
+  margin:0;
+  font-size:var(--fs-3);
+  font-weight:var(--fw-sb);
+  line-height:1.35;
+  color:var(--heading);
+  text-shadow:none;
+}
+.sub{
+  margin:0;
+  color:var(--muted);
+  font-size:var(--fs-1);
+  line-height:1.35;
+}
+.row{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:var(--s-2);
+  align-items:center;
+  min-height:32px;
+}
+.row b{
+  font-size:var(--fs-2);
+  color:#183b79;
+  white-space:nowrap;
+  font-weight:var(--fw-m);
+}
+.search{
+  height:34px;
+  border:1px solid var(--line-input);
+  border-radius:12px;
+  padding:0 var(--s-3);
+  background:linear-gradient(145deg,rgba(255,255,255,.76),rgba(228,242,255,.4));
+  outline:none;
+  box-shadow:var(--shadow-soft);
+}
+.search:focus{
+  border-color:rgba(52,134,255,.9);
+  box-shadow:0 0 0 3px rgba(52,134,255,.18), var(--shadow-soft);
+}
+.row select{
+  height:36px;
+  width:100%;
+  border:1px solid var(--line-input);
+  border-radius:12px;
+  background:linear-gradient(145deg,rgba(255,255,255,.78),rgba(226,241,255,.4));
+  color:var(--text);
+  padding:0 34px 0 10px;
+  appearance:none;
+  -webkit-appearance:none;
+  -moz-appearance:none;
+  background-image:
+    linear-gradient(45deg,transparent 50%,#7394cc 50%),
+    linear-gradient(135deg,#7394cc 50%,transparent 50%);
+  background-position:
+    calc(100% - 16px) 15px,
+    calc(100% - 11px) 15px;
+  background-size:5px 5px,5px 5px;
+  background-repeat:no-repeat;
+  color-scheme:light;
+  box-shadow:var(--shadow-soft);
+}
+.row select:focus{
+  outline:none;
+  border-color:rgba(52,134,255,.9);
+  box-shadow:0 0 0 3px rgba(52,134,255,.18), var(--shadow-soft);
+}
+.row select option{
+  background:#edf6ff;
+  color:#1a3a74;
+}
+.row select option:checked{
+  background:#d8ebff;
+  color:#0d54c8;
+}
+.mix{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:var(--s-2);
+  align-items:center;
+}
+.list{
+  min-height:0;
+  border-radius:18px;
+  overflow:auto;
+}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{
+  position:sticky;
+  top:0;
+  z-index:8;
+  background:#dce7f7;
+  background-image:linear-gradient(145deg,#edf4ff,#d4e2f5);
+  border-bottom:1px solid var(--line-soft);
+  text-align:left;
+  padding:var(--s-2);
+  white-space:nowrap;
+  font-size:var(--fs-2);
+  font-weight:var(--fw-m);
+  color:#4f6894;
+}
+tbody tr{
+  height:36px;
+  transition:background .16s ease;
+}
+td{
+  border-bottom:1px solid var(--line-soft);
+  padding:var(--s-1) var(--s-2);
+  vertical-align:middle;
+  font-size:var(--fs-2);
+}
+#partsTable th:nth-child(3),
+#partsTable td:nth-child(3){
+  white-space:nowrap;
+}
+.g,.c{
+  background:transparent;
+  cursor:pointer;
+}
+.c{background:rgba(226,241,255,.22)}
+.c td{color:#24406e}
+.c .n1,.c .num{color:#24406e}
+.c .st{opacity:.92}
+.g.open td:first-child{position:relative}
+.g.open td:first-child::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:4px;
+  bottom:4px;
+  width:3px;
+  border-radius:2px;
+  background:linear-gradient(180deg,var(--accent),var(--accent-2));
+  box-shadow:0 0 12px rgba(53,147,255,.58);
+}
+.c td:nth-child(2){
+  position:relative;
+  padding-left:22px;
+}
+.c td:nth-child(2)::before{
+  content:"";
+  position:absolute;
+  left:11px;
+  top:1px;
+  bottom:1px;
+  width:1px;
+  background:rgba(129,161,211,.62);
+}
+.c td:nth-child(2)::after{
+  content:"";
+  position:absolute;
+  left:11px;
+  top:50%;
+  width:6px;
+  height:1px;
+  background:rgba(129,161,211,.62);
+}
+.c-first td:nth-child(2)::before{top:-6px}
+.c-last td:nth-child(2)::before{bottom:50%}
+tbody tr:hover{background:var(--hover)}
+tbody tr.carted{background:rgba(65,144,246,.1)}
+tbody tr.carted:hover{background:rgba(65,144,246,.16)}
+.hi{background:var(--sel)!important}
+.exp{
+  width:16px;
+  height:16px;
+  border:none;
+  border-radius:4px;
+  background:transparent;
+  display:inline-grid;
+  place-items:center;
+  cursor:pointer;
+  margin-right:var(--s-1);
+  color:#6885b7;
+}
+.idb{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:22px;
+  min-height:22px;
+  padding:0 var(--s-1);
+  border:none;
+  border-radius:999px;
+  background:rgba(161,197,255,.16);
+  font-size:var(--fs-1);
+  font-weight:var(--fw-m);
+}
+.n1{
+  font-size:var(--fs-2);
+  font-weight:var(--fw-r);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:220px;
+}
+.n1w{
+  display:grid;
+  gap:2px;
+  align-content:center;
+  min-width:0;
+}
+.n1w .n1{
+  display:block;
+  min-width:0;
+}
+.cart-tag{
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  padding:0 6px;
+  border-radius:999px;
+  border:1px solid rgba(78,152,255,.45);
+  background:rgba(78,152,255,.1);
+  color:#275ea3;
+  font-size:10px;
+  line-height:1.25;
+  font-weight:var(--fw-m);
+  white-space:nowrap;
+}
+.n2{font-size:var(--fs-1);color:var(--muted)}
+.num{
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+  font-weight:var(--fw-r);
+}
+.list table b{font-weight:var(--fw-m)}
+.st{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--s-1);
+  min-height:20px;
+  font-size:var(--fs-1);
+  font-weight:var(--fw-r);
+  color:var(--text);
+}
+.st::before{
+  content:"";
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:currentColor;
+  box-shadow:0 0 10px currentColor;
+}
+.st-in{color:var(--ok)}
+.st-zero{color:var(--zero)}
+.st-req{
+  color:var(--req);
+  font-weight:var(--fw-sb);
+}
+.st-way{color:var(--way)}
+.cards{
+  display:none;
+  padding:8px;
+  gap:8px;
+  flex-direction:column;
+}
+.card{
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(223,238,255,.4));
+  box-shadow:var(--shadow-soft);
+  padding:8px;
+  display:grid;
+  grid-template-columns:auto 1fr auto;
+  gap:8px;
+  cursor:pointer;
+}
+.stage-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+}
+.tools{
+  display:flex;
+  gap:var(--s-2);
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-end;
+  flex-shrink:0;
+}
+.tools .btn{
+  height:32px;
+  min-width:42px;
+}
+.info{
+  color:var(--muted);
+  font-size:var(--fs-1);
+  min-height:16px;
+}
+.vp{
+  position:relative;
+  min-height:360px;
+  border:1px solid var(--line);
+  border-radius:24px;
+  background:
+    radial-gradient(420px 220px at 18% 10%,rgba(221,243,255,.78),transparent 72%),
+    linear-gradient(145deg,rgba(248,252,255,.84),rgba(207,229,255,.32));
+  overflow:hidden;
+  touch-action:none;
+  cursor:grab;
+  contain:paint;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 0 0 1px rgba(150,188,237,.42);
+}
+.vp.drag{cursor:grabbing}
+.vp.drag .mk{
+  box-shadow:none;
+}
+.scene{
+  position:absolute;
+  left:0;
+  top:0;
+  transform-origin:0 0;
+  will-change:transform;
+}
+.img{
+  display:block;
+  width:100%;
+  height:100%;
+  user-select:none;
+  pointer-events:none;
+}
+.layer{
+  position:absolute;
+  inset:0;
+}
+.marker-menu{
+  position:absolute;
+  z-index:35;
+  display:none;
+  pointer-events:none;
+  max-width:240px;
+  border:1px solid rgba(128,172,236,.9);
+  border-radius:12px;
+  background:#eef6ff;
+  background-image:linear-gradient(145deg,#f8fcff,#e3efff);
+  box-shadow:0 10px 22px rgba(20,69,151,.22);
+  color:#153c79;
+  padding:8px 10px;
+  font-size:11px;
+  line-height:1.22;
+}
+.marker-menu.open{display:grid;gap:3px}
+.marker-menu .mm-title{
+  font-size:12px;
+  font-weight:var(--fw-sb);
+}
+.marker-menu .mm-sub{color:#4f6894}
+.marker-menu .mm-row{
+  display:grid;
+  grid-template-columns:auto auto;
+  justify-content:space-between;
+  gap:8px;
+  color:#4f6894;
+}
+.marker-menu .mm-val{
+  font-variant-numeric:tabular-nums;
+  color:#1a3f7a;
+}
+.mk{
+  appearance:none;
+  -webkit-appearance:none;
+  position:absolute;
+  transform:translate(-50%,-50%) scale(var(--mk-scale,1));
+  transform-origin:center;
+  width:30px;
+  height:30px;
+  padding:0;
+  border-radius:50%;
+  border:1.8px solid rgba(104,162,255,.95);
+  background:#eaf4ff;
+  background-image:linear-gradient(150deg,#f9fcff,#d6eaff);
+  color:#16428a;
+  font-size:13px;
+  font-weight:var(--fw-m);
+  text-rendering:geometricPrecision;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  z-index:2;
+  box-shadow:0 8px 16px rgba(8,43,123,.25), inset 0 1px 0 rgba(255,255,255,.9);
+  text-shadow:none;
+}
+.mk::after{
+  content:"";
+  position:absolute;
+  inset:-6px;
+  border-radius:50%;
+  border:2px solid rgba(68,147,255,.42);
+  opacity:0;
+  transform:scale(.96);
+  transition:opacity .12s ease,transform .12s ease;
+  pointer-events:none;
+}
+@keyframes mkPulse{
+  0%{box-shadow:0 0 0 0 rgba(68,147,255,.42)}
+  100%{box-shadow:0 0 0 11px rgba(68,147,255,0)}
+}
+.mk.pulse{animation:mkPulse .46s ease-out}
+.mk,.mk:hover,.mk:focus,.mk:active,.mk:focus-visible,.mk.hov,.mk.act{
+  background-color:#eaf4ff !important;
+  background-image:linear-gradient(150deg,#f9fcff,#d6eaff) !important;
+}
+.mk.sel,.mk.sel:hover,.mk.sel:focus,.mk.sel:active{
+  color:#f4fbff !important;
+  background-color:#2f88ff !important;
+  background-image:linear-gradient(145deg,#277dff,#61bbff) !important;
+  border-color:rgba(187,227,255,.92) !important;
+}
+.mk.st-in{color:var(--ok);border-color:rgba(64,189,128,.75)}
+.mk.st-zero{color:var(--zero);border-color:rgba(128,147,182,.78)}
+.mk.st-req{color:var(--req);border-color:rgba(176,89,21,.85)}
+.mk.st-way{color:var(--way);border-color:rgba(92,174,255,.82)}
+.mk.st-in.sel,.mk.st-in.sel:hover,.mk.st-in.sel:focus,.mk.st-in.sel:active{
+  background-color:#16b76a !important;
+  background-image:linear-gradient(145deg,#16b76a,#6fdfa2) !important;
+  border-color:rgba(182,242,210,.95) !important;
+}
+.mk.st-way.sel,.mk.st-way.sel:hover,.mk.st-way.sel:focus,.mk.st-way.sel:active{
+  background-color:#2289ff !important;
+  background-image:linear-gradient(145deg,#2289ff,#63c1ff) !important;
+  border-color:rgba(184,227,255,.94) !important;
+}
+.mk.st-req.sel,.mk.st-req.sel:hover,.mk.st-req.sel:focus,.mk.st-req.sel:active{
+  background-color:#f4a238 !important;
+  background-image:linear-gradient(145deg,#f4a238,#ffc96c) !important;
+  border-color:rgba(255,231,190,.95) !important;
+}
+.mk.st-zero.sel,.mk.st-zero.sel:hover,.mk.st-zero.sel:focus,.mk.st-zero.sel:active{
+  background-color:#7286ab !important;
+  background-image:linear-gradient(145deg,#7286ab,#a7b7d3) !important;
+  border-color:rgba(215,225,242,.95) !important;
+}
+.mk:focus{outline:none}
+.mk.cart-show,
+.mk.cart-show:hover,
+.mk.cart-show:focus,
+.mk.cart-show:active,
+.mk.cart-show.sel,
+.mk.cart-show.act{
+  color:#5b4300 !important;
+  background-color:#ffe79a !important;
+  background-image:linear-gradient(145deg,#fff3be,#ffd86f) !important;
+  border-color:rgba(233,179,43,.95) !important;
+  box-shadow:0 0 0 1px rgba(255,244,206,.96), 0 8px 14px rgba(175,126,15,.28), inset 0 1px 0 rgba(255,255,255,.86);
+}
+.mk.hov{
+  outline:1px solid rgba(108,178,255,.65);
+  box-shadow:0 11px 18px rgba(8,48,128,.3), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.mk.act{
+  outline:2px solid rgba(47,129,255,.95);
+  font-weight:var(--fw-sb);
+  z-index:3;
+}
+.mk.act::after{opacity:1;transform:scale(1)}
+.legend{
+  display:flex;
+  gap:var(--s-2);
+  align-items:center;
+  font-size:var(--fs-1);
+  color:#35598f;
+}
+.lg{
+  display:inline-flex;
+  align-items:center;
+  gap:var(--s-1);
+  padding:2px 8px;
+  border-radius:999px;
+  border:1px solid rgba(149,190,255,.4);
+  background:rgba(239,248,255,.48);
+}
+.lg-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+}
+.lg-dot.in{background:var(--ok)}
+.lg-dot.zero{background:var(--zero)}
+.lg-dot.req{background:var(--req)}
+.lg-dot.way{background:var(--way)}
+.lg-dot.incart{
+  background:linear-gradient(145deg,#f6d97f,#efc45c);
+  box-shadow:0 0 0 1px rgba(230,185,74,.36);
+}
+.actions{
+  display:grid;
+  gap:var(--s-2);
+  align-self:end;
+}
+.actions .btn{
+  text-align:left;
+  justify-content:flex-start;
+  height:36px;
+}
+.stage-actions{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  min-height:34px;
+}
+.stage-actions .btn{
+  height:32px;
+  padding:0 12px;
+}
+.box{
+  border-radius:16px;
+  padding:var(--s-3);
+  display:grid;
+  gap:6px;
+}
+.box h3{
+  margin:0;
+  font-size:var(--fs-3);
+  font-weight:var(--fw-sb);
+  color:#153d79;
+}
+.seg{
+  display:inline-grid;
+  grid-auto-flow:column;
+  gap:4px;
+  background:rgba(223,238,255,.48);
+  border:1px solid rgba(149,190,255,.44);
+  border-radius:12px;
+  padding:4px;
+  width:max-content;
+}
+.seg-btn{
+  height:28px;
+  border:1px solid transparent;
+  border-radius:8px;
+  background:transparent;
+  color:#496796;
+  padding:0 12px;
+  font-size:var(--fs-2);
+  font-weight:var(--fw-m);
+  cursor:pointer;
+  transition:border-color .15s ease,background-color .15s ease,background-image .15s ease,color .15s ease,box-shadow .15s ease;
+}
+.seg-btn.active{
+  background:linear-gradient(145deg,rgba(31,112,255,.93),rgba(86,182,255,.88));
+  border-color:rgba(187,227,255,.92);
+  color:#f4f9ff;
+  box-shadow:0 0 0 1px rgba(176,221,255,.45), 0 0 16px rgba(34,116,247,.24);
+}
+.stock-head{display:grid;gap:0}
+.stock-head.sep{
+  padding-top:var(--s-3);
+  margin-top:var(--s-2);
+  border-top:1px solid var(--line-soft);
+}
+.stock-title{
+  font-size:var(--fs-4);
+  line-height:1.25;
+  color:#153d79;
+  font-weight:var(--fw-sb);
+  margin:0;
+}
+.stock-title.small{font-size:var(--fs-3)}
+.stock-panel{display:grid;gap:var(--s-2)}
+.stock-table{
+  width:100%;
+  border-radius:14px;
+  border-collapse:separate;
+  border-spacing:0;
+  overflow:hidden;
+  table-layout:fixed;
+}
+.stock-table th{
+  position:static;
+  top:auto;
+  z-index:auto;
+  background:rgba(231,244,255,.72);
+  border-bottom:1px solid var(--line-soft);
+  padding:6px 8px;
+  text-align:left;
+  white-space:nowrap;
+  font-size:12px;
+  font-weight:var(--fw-m);
+  color:#4f6894;
+}
+.stock-table td{
+  border-bottom:1px solid var(--line-soft);
+  padding:6px 8px;
+  vertical-align:top;
+  font-size:13px;
+}
+.stock-table tbody tr{height:auto}
+.stock-table tbody tr:last-child td{border-bottom:none}
+.stock-table .num{
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+.stock-table th:first-child,.stock-table td:first-child{width:46%}
+.stock-table th.num,.stock-table td.num{width:18%}
+.stock-table .wh-cell b{font-weight:var(--fw-m)}
+.stock-table .wh-cell .rname{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+}
+.stock-table .repl-row td{
+  background:rgba(221,239,255,.34);
+  color:#56709c;
+  font-size:12px;
+}
+.stock-table .repl-row .wh-cell{padding-left:18px}
+.stock-table .empty{
+  text-align:center;
+  color:var(--inactive);
+  padding:10px 8px;
+}
+.right h2{
+  font-size:var(--fs-2);
+  font-weight:var(--fw-sb);
+  color:var(--heading);
+  text-shadow:none;
+}
+.data-panel,.cart-panel{
+  min-height:0;
+  border-radius:20px;
+}
+.data-panel{
+  padding:var(--s-4);
+  display:grid;
+  grid-template-rows:auto 1fr;
+  gap:8px;
+}
+.data-head{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  gap:12px;
+  align-items:baseline;
+}
+.data-meta{
+  min-height:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  line-height:1.25;
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+}
+.cart{
+  padding:var(--s-3);
+  display:grid;
+  grid-template-rows:auto 1fr;
+  gap:var(--s-2);
+  overflow:hidden;
+}
+.cart-panel{
+  padding:var(--s-4);
+  display:grid;
+  grid-template-rows:auto 1fr;
+  gap:8px;
+}
+.cart-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:var(--s-2);
+}
+.cart-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:var(--s-3);
+  min-height:0;
+}
+.cart-col{
+  min-width:0;
+  display:grid;
+  grid-template-rows:auto 1fr;
+  gap:6px;
+}
+.cart-head{
+  font-size:var(--fs-2);
+  font-weight:var(--fw-m);
+  color:#173e7a;
+}
+.cart-list{
+  min-height:0;
+  max-height:none;
+  overflow:auto;
+  padding:6px;
+  display:grid;
+  align-content:start;
+  grid-auto-rows:min-content;
+  gap:8px;
+  border-radius:14px;
+}
+.cart-item{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:8px;
+  align-items:center;
+  min-width:0;
+  padding:6px 8px;
+  border:1px solid var(--line-soft);
+  border-radius:9px;
+  background:rgba(246,251,255,.54);
+}
+.cart-main{
+  min-width:0;
+  display:grid;
+  gap:0;
+}
+.cart-title{
+  font-size:12px;
+  color:#173e7a;
+  font-weight:var(--fw-m);
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.cart-sub{
+  font-size:10px;
+  color:#5d7398;
+  border:none;
+  background:transparent;
+  padding:0;
+  border-radius:0;
+  display:block;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.cart-side{
+  display:grid;
+  justify-items:end;
+  gap:3px;
+}
+.cart-qty{
+  color:#667d9f;
+  font-size:12px;
+  line-height:1.2;
+  font-weight:var(--fw-m);
+}
+.cart-del{
+  width:20px;
+  height:20px;
+  min-width:20px;
+  border:1px solid rgba(229,113,113,.7);
+  border-radius:50%;
+  background:rgba(255,238,238,.75);
+  color:#c62828;
+  cursor:pointer;
+  padding:0;
+  font-size:15px;
+  line-height:1;
+  font-weight:700;
+}
+.cart-del:hover{
+  border-color:rgba(210,72,72,.9);
+  background:rgba(255,227,227,.92);
+}
+.right .box{
+  min-height:0;
+  overflow:auto;
+  scrollbar-gutter:stable;
+  padding:8px;
+  gap:2px;
+  align-content:start;
+  justify-items:stretch;
+}
+.right .box > h3{
+  padding-bottom:6px;
+  margin-bottom:2px;
+  border-bottom:1px solid var(--line-soft);
+}
+.right .seg{
+  padding:2px;
+  gap:2px;
+  align-items:center;
+}
+.right .seg-btn{
+  height:24px;
+  min-width:128px;
+  padding:0 8px;
+  font-size:11px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  line-height:1;
+  white-space:nowrap;
+}
+.right .stock-panel{gap:4px}
+.right .stock-title{font-size:14px;line-height:1.15}
+.right .stock-title.small{font-size:var(--fs-2)}
+.right .data-meta{font-size:12px;line-height:1.2}
+.right .s{margin:0;min-height:0}
+.right .stock-table th{padding:5px 7px;font-size:12px}
+.right .stock-table td{padding:6px 7px;font-size:13px}
+.right .stock-table .repl-row td{font-size:12px}
+.right .cart{padding:var(--s-4)}
+.right .cart-top{
+  padding:0;
+  margin:0;
+  border-bottom:none;
+}
+.right .cart-top .s{display:none}
+.right .cart-head{font-size:var(--fs-2);font-weight:var(--fw-r)}
+.s{
+  margin-top:0;
+  font-size:var(--fs-1);
+  color:var(--muted);
+  min-height:16px;
+}
+.tr{
+  display:flex;
+  align-items:center;
+  gap:var(--s-2);
+  min-height:32px;
+  font-size:var(--fs-2);
+}
+.tr input{width:16px;height:16px}
+.bulk{
+  display:none;
+  grid-template-columns:1fr auto;
+  gap:var(--s-2);
+  align-items:center;
+  border-radius:14px;
+  padding:var(--s-2);
+  z-index:40;
+}
+.bulk.open{display:grid}
+.bc{
+  font-size:var(--fs-2);
+  font-weight:var(--fw-m);
+}
+.ba{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+}
+#btnAddSelected{
+  border-color:rgba(179,223,255,.95);
+  background:linear-gradient(145deg,rgba(36,126,255,.96),rgba(82,186,255,.9));
+  color:#f4faff;
+  box-shadow:0 0 0 1px rgba(170,220,255,.45), 0 0 18px rgba(35,119,247,.28);
+}
+#btnAddSelected:hover{
+  border-color:rgba(198,232,255,.98);
+  background:linear-gradient(145deg,rgba(42,133,255,.98),rgba(95,194,255,.92));
+}
+#btnClearSelected{
+  border-color:rgba(138,176,230,.62);
+  background:linear-gradient(145deg,rgba(240,247,255,.88),rgba(214,231,252,.68));
+  color:#2a4f86;
+}
+.empty{
+  color:var(--inactive);
+  padding:var(--s-3);
+  font-size:var(--fs-1);
+}
+.toast{
+  position:fixed;
+  right:var(--s-4);
+  bottom:var(--s-4);
+  min-width:220px;
+  max-width:420px;
+  border:1px solid rgba(130,180,255,.58);
+  border-radius:14px;
+  background:linear-gradient(145deg,rgba(10,35,84,.9),rgba(17,68,143,.84));
+  color:#f4faff;
+  padding:var(--s-2) var(--s-3);
+  font-size:var(--fs-1);
+  box-shadow:0 16px 30px rgba(4,22,58,.36), inset 0 1px 0 rgba(255,255,255,.2);
+  opacity:0;
+  transform:translateY(8px);
+  pointer-events:none;
+  transition:.2s;
+  z-index:60;
+}
+.toast.show{
+  opacity:1;
+  transform:translateY(0);
+}
+*::-webkit-scrollbar{width:10px;height:10px}
+*::-webkit-scrollbar-thumb{
+  border-radius:999px;
+  border:2px solid transparent;
+  background:linear-gradient(180deg,rgba(87,157,255,.7),rgba(45,117,233,.74)) padding-box;
+}
+*::-webkit-scrollbar-track{
+  background:rgba(206,227,255,.32);
+  border-radius:999px;
+}
+@keyframes glassRise{
+  from{
+    opacity:0;
+    transform:translateY(12px) scale(.994);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+@media (max-width:1280px){
+  .workspace{
+    grid-template-columns:120px minmax(320px,42%) 1fr;
+    grid-template-rows:minmax(320px,1fr) 320px;
+    gap:var(--s-4);
+  }
+  .sections{grid-column:1;grid-row:1 / 3}
+  .left{grid-column:2;grid-row:1 / 3}
+  .center{grid-column:3;grid-row:1}
+  .right{grid-column:3;grid-row:2}
+  .right{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  body{overflow:auto}
+  .app{
+    height:auto;
+    min-height:100%;
+    gap:var(--s-4);
+    padding:14px;
+  }
+  .topbar{
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto auto auto;
+  }
+  .topbar .search{width:100%}
+  .top-user{
+    justify-self:start;
+    font-size:20px;
+  }
+  .top-meta{
+    flex-wrap:wrap;
+    gap:6px 10px;
+  }
+  .tabs{
+    display:flex;
+    overflow:auto;
+    white-space:nowrap;
+    flex-wrap:nowrap;
+  }
+  .tab{width:auto}
+  .workspace{
+    grid-template-columns:1fr;
+    grid-template-rows:auto;
+  }
+  .sections,.left,.center,.right{grid-column:auto;grid-row:auto}
+  .stage-top{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .tools{justify-content:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *,
+  *::before,
+  *::after{
+    animation:none !important;
+    transition:none !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><span class="brand-mark" aria-hidden="true"></span><h1>Каталог</h1></div>
+  <input class="search" id="searchInput" type="text" placeholder="Поиск по PN, названию, Idx на схеме" />
+  <div class="top-user"><span class="avatar" aria-hidden="true">П</span><span>Пользователь</span></div>
+  <div class="top-meta">
+    <span class="cache-inline" id="cacheState">Кэш: -</span>
+    <span class="section-inline" id="sectionState"></span>
+  </div>
+</header>
+<main class="workspace">
+  <aside class="panel sections">
+    <h2>Узлы</h2>
+    <div class="tabs" id="tabs"></div>
+  </aside>
+  <aside class="panel left">
+    <div><h2>Перечень запчастей</h2></div>
+    <div class="row"><b>Мой склад:</b><select id="myWarehouse"></select></div>
+    <div class="qf" id="quickFilters">
+      <button class="chip active" data-qf="all" type="button">Все</button>
+      <button class="chip" data-qf="in" type="button">В наличии</button>
+      <button class="chip" data-qf="way" type="button">В пути</button>
+      <button class="chip" data-qf="req" type="button">В заявке</button>
+      <button class="chip" data-qf="zero" type="button">Нет в наличии</button>
+      <button class="chip" data-qf="selected" type="button">Отмеченные</button>
+    </div>
+    <div class="list"><table id="partsTable"></table><div class="cards" id="cardsView"></div></div>
+    <div class="bulk" id="bulkBar"><div class="bc" id="bulkCount">Отмечено: 0</div><div class="ba"><button class="btn" id="btnAddSelected" type="button">Добавить в корзину</button><button class="btn" id="btnClearSelected" type="button">Снять выделение</button></div></div>
+  </aside>
+  <section class="panel center">
+    <div class="stage-top">
+      <div><h2 id="stageTitle">Схема узла</h2><p class="sub" id="stageSub">-</p></div>
+      <div class="tools"><button class="btn" id="zoomOut" type="button">−</button><button class="btn" id="zoomIn" type="button">+</button><button class="btn" id="resetPan" type="button">Выровнять по центру</button></div>
+    </div>
+    <div class="legend" id="legend">
+      <span class="lg"><span class="lg-dot in"></span>В наличии</span>
+      <span class="lg"><span class="lg-dot zero"></span>Нет в наличии</span>
+      <span class="lg"><span class="lg-dot req"></span>В заявке</span>
+      <span class="lg"><span class="lg-dot way"></span>В пути</span>
+    </div>
+    <div class="vp" id="stageViewport"><div class="scene" id="stageScene"><img class="img" id="stageImage" alt="Схема узла" /><div class="layer" id="markerLayer"></div></div><div class="marker-menu" id="markerMenu"></div></div>
+    <div class="stage-actions"><button class="btn" id="showCartOnScheme" type="button">Показать позиции из корзины на графике</button></div>
+  </section>
+  <aside class="right">
+    <section class="data-panel">
+      <div class="data-head"><h2>Данные по позиции</h2><div id="selectedPartInfo" class="data-meta">Ничего не выбрано</div></div>
+      <section class="box">
+        <h3>Наличие</h3>
+        <div class="seg" id="stockViewSwitch">
+          <button class="seg-btn active" id="stockTabCurrent" type="button">Текущий склад (-)</button>
+          <button class="seg-btn" id="stockTabOthers" type="button">Другие склады (-)</button>
+        </div>
+        <div class="stock-panel" id="stockCurrentPanel">
+          <table class="stock-table stock-current">
+            <thead><tr><th>Склад</th><th class="num">Доступно</th><th class="num">Резерв</th><th class="num">В пути</th></tr></thead>
+            <tbody><tr><td id="myWarehouseName">-</td><td class="num" id="myAvail">-</td><td class="num" id="myReserve">-</td><td class="num" id="myTransit">-</td></tr></tbody>
+            <tbody id="myWhRepl"></tbody>
+          </table>
+        </div>
+        <div class="stock-panel" id="stockOthersPanel" style="display:none">
+          <table class="stock-table stock-others">
+            <thead><tr><th>Склад</th><th class="num">Доступно</th><th class="num">Резерв</th><th class="num">В пути</th></tr></thead>
+            <tbody id="otherWh"><tr><td class="empty" colspan="4">Других складов нет.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+    <section class="cart cart-panel">
+      <div class="cart-top">
+        <h2>Корзина</h2>
+        <div class="s">Позиции, добавленные из таблицы/схемы</div>
+      </div>
+      <div class="cart-grid">
+        <div class="cart-col">
+          <div class="cart-head" id="cartPurchaseHead">Закупка: 0</div>
+          <div class="cart-list" id="cartPurchaseList"><div class="empty">Пусто</div></div>
+        </div>
+      </div>
+    </section>
+  </aside>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const WAREHOUSES=[{id:"wh3",label:"Участок №1",short:"Участок №1"},{id:"wh2",label:"Участок №2",short:"Участок №2"},{id:"wh4",label:"Участок №3",short:"Участок №3"}];
+const REPLACEMENTS={"01643-31232":[{pn:"01643-41232",name:"Washer (alt)",wh:"Участок №2",avail:18,reserve:2,transit:0},{pn:"01643-3A232",name:"Washer reinforced",wh:"Участок №3",avail:0,reserve:0,transit:20}],"07046-42516":[{pn:"07046-42518",name:"Plug replacement",wh:"Участок №1",avail:3,reserve:0,transit:0}],"6245-61-6210":[{pn:"6245-61-6211",name:"Tube joint type-B",wh:"Участок №2",avail:2,reserve:0,transit:5}],"04020-01434":[{pn:"04020-01435",name:"Pin, Dowel alt",wh:"Участок №3",avail:7,reserve:1,transit:0}]};
+const BASE_CATALOG={"front-cover":{label:"Front Cover",title:"Front Cover Accessory",subtitle:"Передняя крышка и трубки охлаждения",img:"https://i.postimg.cc/VkNDpKnD/image.png",dots:[{idx:1,t:89,l:49},{idx:2,t:61,l:27},{idx:3,t:77,l:52},{idx:4,t:57,l:62},{idx:5,t:64,l:62},{idx:6,t:68,l:20},{idx:7,t:65,l:25},{idx:8,t:99,l:36},{idx:9,t:85,l:25},{idx:10,t:96,l:40},{idx:11,t:20,l:65},{idx:12,t:35,l:70},{idx:13,t:37,l:65},{idx:14,t:44,l:28},{idx:15,t:40,l:22},{idx:16,t:28,l:34},{idx:17,t:37,l:34},{idx:18,t:21,l:57},{idx:19,t:9,l:33},{idx:20,t:3,l:7},{idx:21,t:5,l:2},{idx:22,t:4,l:15},{idx:23,t:7,l:22}],parts:[{idx:1,c:"6245-21-6110",d:"Block, Water",q:1,s:12,o:"-"},{idx:2,c:"07046-42516",d:"Plug",q:2,s:0,o:"10 units - 15.06.2026 (PO 0015)"},{idx:3,c:"07046-44516",d:"Plug",q:1,s:5,o:"-"},{idx:4,c:"07000-A3050",d:"O-ring",q:1,s:15,o:"-"},{idx:5,c:"07000-A3042",d:"O-ring",q:1,s:3,o:"5 units - 10.04.2026 (PO 0016)"},{idx:6,c:"01010-81280",d:"Bolt",q:2,s:8,o:"-"},{idx:7,c:"01643-31232",d:"Washer",q:2,s:14,o:"-"},{idx:8,c:"01011-81225",d:"Bolt",q:4,s:1,o:"10 units - 20.05.2026 (PO 0115)"},{idx:9,c:"01011-81260",d:"Bolt",q:4,s:9,o:"-"},{idx:10,c:"01643-31232",d:"Washer",q:8,s:0,o:"16 units - 12.07.2026 (PO 0215)"},{idx:11,c:"6245-21-3410",d:"Plate, Hanger",q:1,s:2,o:"-"},{idx:12,c:"01010-81235",d:"Bolt",q:6,s:11,o:"-"},{idx:13,c:"01643-31232",d:"Washer",q:6,s:15,o:"-"},{idx:14,c:"6245-61-6210",d:"Tube, Joint",q:1,s:0,o:"5 units - 05.08.2026 (PO 0310)"},{idx:15,c:"07000-A2075",d:"O-ring",q:2,s:6,o:"-"},{idx:16,c:"6245-61-6250",d:"Tube, Water Outlet",q:1,s:4,o:"-"},{idx:17,c:"6162-63-7480",d:"Gasket",q:1,s:7,o:"-"},{idx:18,c:"01435-01025",d:"Bolt",q:4,s:13,o:"-"},{idx:19,c:"6245-21-6190",d:"Bracket",q:1,s:2,o:"2 units - 30.06.2026 (PO 0333)"},{idx:20,c:"01010-81235",d:"Bolt",q:2,s:10,o:"-"},{idx:21,c:"01643-31232",d:"Washer",q:2,s:12,o:"-"},{idx:22,c:"01010-E1235",d:"Bolt",q:2,s:5,o:"-"},{idx:23,c:"01643-31232",d:"Washer",q:2,s:0,o:"2 units - 10.09.2026 (PO 0245)"}]},"engine-mounting":{label:"Engine Mounting",title:"Engine Mounting",subtitle:"Секция крепления двигателя",img:"https://i.postimg.cc/ncGP6s5n/image.png",dots:[{idx:1,t:80,l:25},{idx:2,t:66,l:76},{idx:3,t:80,l:11},{idx:4,t:95,l:37},{idx:5,t:91,l:43},{idx:6,t:77,l:17},{idx:7,t:66,l:14}],parts:[{idx:1,c:"21N-01-41121",d:"Bracket, Front Support",q:1,s:5,o:"-"},{idx:2,c:"04020-01434",d:"Pin, Dowel",q:2,s:0,o:"2 units - 10.08.2026 (PO 0116)"},{idx:3,c:"01011-81210",d:"Bolt",q:14,s:15,o:"-"},{idx:4,c:"01010-81250",d:"Bolt",q:1,s:2,o:"-"},{idx:5,c:"01643-31232",d:"Washer",q:1,s:20,o:"-"},{idx:6,c:"01643-31232",d:"Washer",q:12,s:0,o:"12 units - 05.09.2026 (PO 0116)"},{idx:7,c:"01643-31232",d:"Washer",q:2,s:12,o:"-"}]}};
+const state={sectionId:"front-cover",selectedIdx:null,hoverIdx:null,hoverPn:null,search:"",quick:"all",warehouseId:"wh3",stockView:"current",expandedPns:new Set(),selectedIdxs:new Set(),cart:{purchase:new Map()},cartShowOnScheme:false,stage:{zoom:1,x:0,y:0,drag:false,dx:0,dy:0,ox:0,oy:0,w:1,h:1}};
+const STATUS_TEXT={in:"В наличии",zero:"Нет в наличии",req:"В заявке",way:"В пути"};
+const QUICK_LABELS={all:"Все",in:"В наличии",way:"В пути",req:"В заявке",zero:"Нет в наличии",selected:"Отмеченные"};
+const tabsEl=document.getElementById("tabs"),myWarehouseEl=document.getElementById("myWarehouse"),searchInput=document.getElementById("searchInput"),quickFiltersEl=document.getElementById("quickFilters"),partsTable=document.getElementById("partsTable"),stageTitle=document.getElementById("stageTitle"),stageSub=document.getElementById("stageSub"),stageViewport=document.getElementById("stageViewport"),stageScene=document.getElementById("stageScene"),stageImage=document.getElementById("stageImage"),markerLayer=document.getElementById("markerLayer"),markerMenu=document.getElementById("markerMenu"),legendEl=document.getElementById("legend"),cacheState=document.getElementById("cacheState"),sectionState=document.getElementById("sectionState"),stockViewSwitch=document.getElementById("stockViewSwitch"),stockTabCurrent=document.getElementById("stockTabCurrent"),stockTabOthers=document.getElementById("stockTabOthers"),stockCurrentPanel=document.getElementById("stockCurrentPanel"),stockOthersPanel=document.getElementById("stockOthersPanel"),selectedPartInfo=document.getElementById("selectedPartInfo"),myWarehouseName=document.getElementById("myWarehouseName"),myAvail=document.getElementById("myAvail"),myReserve=document.getElementById("myReserve"),myTransit=document.getElementById("myTransit"),myWhRepl=document.getElementById("myWhRepl"),otherWh=document.getElementById("otherWh"),bulkBar=document.getElementById("bulkBar"),bulkCount=document.getElementById("bulkCount"),cartPurchaseHead=document.getElementById("cartPurchaseHead"),cartPurchaseList=document.getElementById("cartPurchaseList"),showCartOnSchemeBtn=document.getElementById("showCartOnScheme"),toastEl=document.getElementById("toast");
+function toast(m){toastEl.textContent=m;toastEl.classList.add("show");clearTimeout(toastEl._t);toastEl._t=setTimeout(()=>toastEl.classList.remove("show"),1700)}
+function normalize(t){return String(t||"").toLowerCase().replace(/ё/g,"е").replace(/[^a-zа-я0-9]+/g," ").trim()}
+function whMatch(replWh,w){const a=normalize(replWh),b=normalize(w.label),c=normalize(w.short);return!!a&&(b.includes(a)||a.includes(b)||c.includes(a)||a.includes(c))}
+function hideMarkerMenu(){markerMenu.classList.remove("open")}
+function showMarkerMenu(idx,el){const p=partByIdx(idx);if(!p){hideMarkerMenu();return}const s=stockFor(p,state.warehouseId);markerMenu.innerHTML=`<div class="mm-title">Позиция ${idx}</div><div class="mm-sub">${p.c} · ${p.d}</div><div class="mm-row"><span>доступно:</span><span class="mm-val">${s.avail}</span></div><div class="mm-row"><span>резерв:</span><span class="mm-val">${s.reserve}</span></div><div class="mm-row"><span>в пути:</span><span class="mm-val">${s.transit}</span></div>`;markerMenu.classList.add("open");const vp=stageViewport.getBoundingClientRect(),mr=el.getBoundingClientRect(),pad=6,off=10;const mw=markerMenu.offsetWidth,mh=markerMenu.offsetHeight;let x=mr.right-vp.left+off,y=mr.top-vp.top+(mr.height-mh)/2;if(x+mw+pad>vp.width)x=mr.left-vp.left-mw-off;if(x<pad)x=pad;if(y+mh+pad>vp.height)y=vp.height-mh-pad;if(y<pad)y=pad;markerMenu.style.left=`${Math.round(x)}px`;markerMenu.style.top=`${Math.round(y)}px`}
+function cartItemKey(sectionId,idx){return `${sectionId}:${idx}`}
+function cartRows(type){return [...state.cart[type].values()].sort((a,b)=>a.sectionId===b.sectionId?a.idx-b.idx:a.sectionId.localeCompare(b.sectionId))}
+function removeFromCart(type,key){if(!state.cart[type].has(key))return;state.cart[type].delete(key);renderCart();renderList();renderBulk();if(state.cartShowOnScheme)applyCartShowState()}
+function renderCartList(type,el,rows){
+  if(!rows.length){el.innerHTML='<div class="empty">Пусто</div>';return}
+  el.innerHTML=rows.map(r=>`<div class="cart-item"><div class="cart-main"><div class="cart-title">${r.pn} ${r.name}</div><div class="cart-sub">${r.sectionTitle||r.sectionLabel||"-"}</div></div><div class="cart-side"><div class="cart-qty">${r.qty} шт.</div><button class="cart-del" type="button" data-cart-remove="${r.key}" aria-label="Удалить" title="Удалить">×</button></div></div>`).join("");
+  el.querySelectorAll("[data-cart-remove]").forEach(b=>b.addEventListener("click",()=>removeFromCart(type,b.dataset.cartRemove)));
+}
+function renderCart(){const p=cartRows("purchase"),qty=p.reduce((s,r)=>s+(Number(r.qty)||0),0);cartPurchaseHead.textContent=`Товаров: ${p.length} · Кол-во: ${qty}`;renderCartList("purchase",cartPurchaseList,p)}
+function addToCart(type,idxs){
+  const sec=currentSection();
+  let added=0;
+  idxs.forEach(idx=>{
+    const p=partByIdx(idx);
+    if(!p)return;
+    const key=cartItemKey(state.sectionId,idx);
+    if(state.cart[type].has(key))return;
+    state.cart[type].set(key,{key,sectionId:state.sectionId,sectionLabel:sec.label,sectionTitle:sec.title,idx,pn:p.c,name:p.d,qty:Number(p.q)||1});
+    added++;
+  });
+  renderCart();
+  if(state.cartShowOnScheme)applyCartShowState();
+  return added;
+}
+function renderStockView(){const cur=state.stockView==="current";stockTabCurrent.classList.toggle("active",cur);stockTabOthers.classList.toggle("active",!cur);stockCurrentPanel.style.display=cur?"grid":"none";stockOthersPanel.style.display=cur?"none":"grid"}
+function parseOrderUnits(t){if(!t||t==="-")return 0;const m=String(t).match(/\d+/);return m?Number(m[0]):0}
+function ruAlias(n){const l=String(n||"").toLowerCase();if(l.includes("bolt"))return"болт";if(l.includes("washer"))return"шайба";if(l.includes("gasket"))return"прокладка";if(l.includes("o-ring")||l.includes("oring"))return"кольцо";if(l.includes("tube"))return"трубка";if(l.includes("plug"))return"пробка";return""}
+function smartMatch(p,q){const x=normalize(q);if(!x)return true;const cc=String(p.c).toLowerCase().replace(/[^a-z0-9]/g,"");const qc=x.replace(/[^a-z0-9а-я]/g,"").replace(/[^a-z0-9]/g,"");if(qc&&cc.includes(qc))return true;const h=normalize(`${p.idx} ${p.c} ${p.d} ${ruAlias(p.d)}`);if(h.includes(x))return true;if(x.includes("болт")&&/bolt/i.test(p.d))return true;if(x.includes("шайб")&&/washer/i.test(p.d))return true;if(x.includes("проклад")&&/gasket/i.test(p.d))return true;if(x.includes("кольц")&&/o-ring|oring/i.test(p.d))return true;return false}
+let pnProfileCache={sectionId:null,map:new Map()};
+function pnProfile(pn){
+  if(pnProfileCache.sectionId!==state.sectionId)pnProfileCache={sectionId:state.sectionId,map:new Map()};
+  if(pnProfileCache.map.has(pn))return pnProfileCache.map.get(pn);
+  const rows=allParts().filter(r=>r.c===pn);
+  const baseAvail=rows.reduce((m,r)=>Math.max(m,Number(r.s)||0),0);
+  const maxOrder=rows.reduce((m,r)=>Math.max(m,parseOrderUnits(r.o)),0);
+  const profile={baseAvail,maxOrder};
+  pnProfileCache.map.set(pn,profile);
+  return profile;
+}
+function stockFor(p,w){
+  const pr=pnProfile(p.c),b=pr.baseAvail,o=pr.maxOrder,t3=o>0?Math.floor(o*.35):0,t2=o>0?Math.floor(o*.4):0,t4=Math.max(0,o-t3-t2);
+  if(w==="wh3"){const a=b;return{avail:a,reserve:Math.min(a,Math.floor(a*.25)),transit:t3}}
+  if(w==="wh2"){const a=Math.max(0,Math.round(b*.55));return{avail:a,reserve:Math.min(a,Math.floor(a*.2)),transit:t2}}
+  const a=Math.max(0,Math.round(b*.35));
+  return{avail:a,reserve:Math.min(a,Math.floor(a*.2)),transit:t4}
+}
+function statusByStock(p,w){const s=stockFor(p,w),pr=pnProfile(p.c);if(s.avail>0)return"in";if(s.transit>0)return"way";if(pr.maxOrder>0)return"req";return"zero"}
+function currentSection(){return catalogData[state.sectionId]}function allParts(){return currentSection().parts}function partByIdx(i){return allParts().find(p=>p.idx===i)||null}
+let catalogData=BASE_CATALOG;try{const raw=localStorage.getItem("catalog-cache-v2");if(raw){const p=JSON.parse(raw);if(p&&p.catalog){catalogData=p.catalog;cacheState.textContent=`Кэш узла: ${new Date(p.ts).toLocaleString("ru-RU")}`}}}catch(_){ }
+function groupRowsRaw(){const m=new Map();allParts().forEach(p=>{if(!smartMatch(p,state.search))return;if(!m.has(p.c))m.set(p.c,{pn:p.c,name:p.d,rows:[]});m.get(p.c).rows.push(p)});return [...m.values()].map(g=>{g.rows.sort((a,b)=>a.idx-b.idx);g.idxs=g.rows.map(r=>r.idx);g.firstIdx=g.rows[0].idx;g.qty=g.rows.reduce((s,r)=>s+Number(r.q||0),0);const st=stockFor(g.rows[0],state.warehouseId),pr=pnProfile(g.pn),sum={avail:st.avail,reserve:st.reserve,transit:st.transit,hasOrder:pr.maxOrder>0};g.summary=sum;g.status=sum.avail>0?"in":sum.transit>0?"way":sum.hasOrder?"req":"zero";g.selectedCount=g.idxs.filter(i=>state.selectedIdxs.has(i)).length;return g}).sort((a,b)=>a.firstIdx-b.firstIdx)}
+function groupRows(){return groupRowsRaw().filter(g=>{if(state.quick==="all")return true;if(state.quick==="in")return g.status==="in";if(state.quick==="way")return g.status==="way";if(state.quick==="req")return g.status==="req";if(state.quick==="zero")return g.status==="zero";if(state.quick==="selected")return g.selectedCount>0;return true})}
+function selectedGroup(){const p=partByIdx(state.selectedIdx);if(!p)return null;const rows=allParts().filter(x=>x.c===p.c).sort((a,b)=>a.idx-b.idx);if(!rows.length)return null;const st=stockFor(rows[0],state.warehouseId),pr=pnProfile(p.c),sum={avail:st.avail,reserve:st.reserve,transit:st.transit,hasOrder:pr.maxOrder>0};return{pn:p.c,name:p.d,rows,idxs:rows.map(r=>r.idx),firstIdx:rows[0].idx,qty:rows.reduce((s,r)=>s+Number(r.q||0),0),summary:sum,status:sum.avail>0?"in":sum.transit>0?"way":sum.hasOrder?"req":"zero",selectedCount:rows.filter(r=>state.selectedIdxs.has(r.idx)).length}}
+function syncTabsActive(){tabsEl.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.id===state.sectionId))}
+function renderTabs(){tabsEl.innerHTML=Object.entries(catalogData).map(([id,s])=>`<button class="tab${id===state.sectionId?" active":""}" type="button" data-id="${id}">${s.label}</button>`).join("");tabsEl.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>loadSection(b.dataset.id)));syncTabsActive()}
+function renderWarehouses(){myWarehouseEl.innerHTML=WAREHOUSES.map(w=>`<option value="${w.id}"${w.id===state.warehouseId?" selected":""}>${w.label}</option>`).join("")}
+function renderQuick(){const raw=groupRowsRaw(),counts={all:raw.length,in:0,way:0,req:0,zero:0,selected:0};raw.forEach(g=>{if(g.status==="in")counts.in++;if(g.status==="way")counts.way++;if(g.status==="req")counts.req++;if(g.status==="zero")counts.zero++;if(g.selectedCount>0)counts.selected++});quickFiltersEl.querySelectorAll("[data-qf]").forEach(b=>{const key=b.dataset.qf;b.classList.toggle("active",key===state.quick);const label=QUICK_LABELS[key]||key;b.textContent=`${label} (${counts[key]||0})`})}
+function renderList(){
+  const gs=groupRows();
+  sectionState.textContent=`Позиции: ${gs.length} групп`;
+  partsTable.style.display="table";
+  if(!gs.length){
+    partsTable.innerHTML='<tbody><tr><td class="empty">Ничего не найдено по текущим фильтрам.</td></tr></tbody>';
+    renderQuick();
+    return;
+  }
+  const allIdx=gs.flatMap(g=>g.idxs);
+  const allSel=allIdx.length&&allIdx.every(i=>state.selectedIdxs.has(i));
+  const head=`<thead><tr><th style="width:46px"><input type="checkbox" id="selectAllVisible"${allSel?" checked":""}/></th><th style="width:92px">№</th><th style="width:148px">Кат. номер</th><th>Наименование</th><th style="width:82px;text-align:right">Кол-во на ед.</th><th style="width:92px;text-align:right">Остаток</th><th style="width:124px">Статус</th></tr></thead>`;
+  const body=gs.map(g=>{
+    const ex=state.expandedPns.has(g.pn);
+    const can=g.rows.length>1;
+    const idxText=g.idxs.join(",");
+    const cartCount=g.idxs.filter(i=>state.cart.purchase.has(cartItemKey(state.sectionId,i))).length;
+    const cartSub=cartCount?`<span class="cart-tag">В корзине${cartCount<g.idxs.length?` ${cartCount}/${g.idxs.length}`:""}</span>`:"";
+    const cartClass=cartCount?" carted":"";
+    let r=`<tr class="g${ex&&can?" open":""}${cartClass}" data-pn="${g.pn}" data-first-idx="${g.firstIdx}" data-idx-list="${idxText}"><td><input type="checkbox" data-group="${g.pn}"${g.selectedCount===g.idxs.length&&g.idxs.length?" checked":""}/></td><td>${can?`<button class="exp" type="button" data-exp="${g.pn}" title="${ex?"Свернуть":"Развернуть"}">${ex?"▾":"▸"}</button>`:""}<span class="idb">${can?`${g.idxs[0]}..${g.idxs[g.idxs.length-1]}`:g.firstIdx}</span></td><td><b>${g.pn}</b></td><td><div class="n1w"><div class="n1">${g.name}</div>${cartSub}</div></td><td class="num">${g.qty}</td><td class="num">${g.summary.avail}</td><td><span class="st st-${g.status}">${STATUS_TEXT[g.status]}</span></td></tr>`;
+    if(ex&&can){
+      r+=g.rows.map((p,k,a)=>{
+        const st=statusByStock(p,state.warehouseId);
+        const sk=stockFor(p,state.warehouseId);
+        const inCart=state.cart.purchase.has(cartItemKey(state.sectionId,p.idx));
+        const cartSub=inCart?'<span class="cart-tag">В корзине</span>':"";
+        const cls=`c${k===0?" c-first":""}${k===a.length-1?" c-last":""}${inCart?" carted":""}`;
+        return `<tr class="${cls}" data-pn="${g.pn}" data-idx="${p.idx}"><td><input type="checkbox" data-idx-check="${p.idx}"${state.selectedIdxs.has(p.idx)?" checked":""}/></td><td><span class="idb">${p.idx}</span></td><td>${p.c}</td><td><div class="n1w"><div class="n1">${p.d}</div>${cartSub}</div></td><td class="num">${p.q}</td><td class="num">${sk.avail}</td><td><span class="st st-${st}">${STATUS_TEXT[st]}</span></td></tr>`;
+      }).join("");
+    }
+    return r;
+  }).join("");
+  partsTable.innerHTML=`${head}<tbody>${body}</tbody>`;
+  bindTableEvents();
+  refreshHighlights();
+  renderQuick();
+}
+function bindTableEvents(){
+  const sa=document.getElementById("selectAllVisible");
+  if(sa)sa.addEventListener("change",()=>{
+    groupRows().forEach(g=>g.idxs.forEach(i=>sa.checked?state.selectedIdxs.add(i):state.selectedIdxs.delete(i)));
+    renderList();
+    renderBulk();
+  });
+  partsTable.querySelectorAll(".exp").forEach(b=>b.addEventListener("click",e=>{
+    e.stopPropagation();
+    const pn=b.dataset.exp;
+    state.expandedPns.has(pn)?state.expandedPns.delete(pn):state.expandedPns.add(pn);
+    renderList();
+  }));
+  partsTable.querySelectorAll("input[data-group]").forEach(i=>i.addEventListener("change",e=>{
+    e.stopPropagation();
+    toggleGroupSelection(i.dataset.group,i.checked);
+  }));
+  partsTable.querySelectorAll("input[data-idx-check]").forEach(i=>i.addEventListener("change",e=>{
+    e.stopPropagation();
+    const idx=Number(i.dataset.idxCheck);
+    idxSelection(idx,i.checked);
+  }));
+  partsTable.querySelectorAll("tbody tr").forEach(tr=>{
+    tr.addEventListener("click",e=>{
+      if(e.target.closest("input"))return;
+      const idx=tr.dataset.idx?Number(tr.dataset.idx):Number(tr.dataset.firstIdx);
+      if(!Number.isFinite(idx))return;
+      if(e.ctrlKey||e.metaKey){
+        idxSelection(idx,!state.selectedIdxs.has(idx));
+        selectPart(idx);
+        return;
+      }
+      selectPart(idx);
+    });
+    tr.addEventListener("dblclick",e=>{
+      if(e.target.closest("input")||e.target.closest(".exp"))return;
+      e.preventDefault();
+      const idx=tr.dataset.idx?Number(tr.dataset.idx):Number(tr.dataset.firstIdx);
+      if(tr.dataset.idx){
+        if(!Number.isFinite(idx))return;
+        idxSelection(idx,!state.selectedIdxs.has(idx));
+        selectPart(idx);
+        return;
+      }
+      const pn=tr.dataset.pn||"";
+      const ids=(tr.dataset.idxList||"").split(",").map(v=>Number(v)).filter(Number.isFinite);
+      if(pn&&ids.length){
+        const allChecked=ids.every(i=>state.selectedIdxs.has(i));
+        toggleGroupSelection(pn,!allChecked);
+        if(Number.isFinite(idx))selectPart(idx);
+        return;
+      }
+      if(Number.isFinite(idx)){
+        idxSelection(idx,!state.selectedIdxs.has(idx));
+        selectPart(idx);
+      }
+    });
+    tr.addEventListener("mouseenter",()=>{
+      if(tr.dataset.idx){
+        state.hoverIdx=Number(tr.dataset.idx);
+        state.hoverPn=null;
+      }else{
+        state.hoverPn=tr.dataset.pn||null;
+        state.hoverIdx=null;
+      }
+      refreshHighlights();
+    });
+    tr.addEventListener("mouseleave",()=>{
+      state.hoverIdx=null;
+      state.hoverPn=null;
+      refreshHighlights();
+    });
+  });
+}
+function idxSelection(idx,checked){if(!Number.isFinite(idx))return;checked?state.selectedIdxs.add(idx):state.selectedIdxs.delete(idx);renderList();renderBulk()}
+function toggleGroupSelection(pn,checked){allParts().filter(p=>p.c===pn).forEach(p=>checked?state.selectedIdxs.add(p.idx):state.selectedIdxs.delete(p.idx));renderList();renderBulk()}
+function renderMarkers(){const sec=currentSection();markerLayer.innerHTML=sec.dots.map(d=>{const p=partByIdx(d.idx),st=p?statusByStock(p,state.warehouseId):"zero";return `<button class="mk st-${st}" data-idx="${d.idx}" style="top:${d.t}%;left:${d.l}%" aria-label="Позиция ${d.idx}">${d.idx}</button>`}).join("");markerLayer.querySelectorAll(".mk").forEach(m=>{m.addEventListener("click",e=>{hideMarkerMenu();const idx=Number(m.dataset.idx);if(e.ctrlKey||e.metaKey){idxSelection(idx,!state.selectedIdxs.has(idx));selectPart(idx,"marker");return}selectPart(idx,"marker")});m.addEventListener("dblclick",e=>{e.preventDefault();hideMarkerMenu();const idx=Number(m.dataset.idx);idxSelection(idx,!state.selectedIdxs.has(idx));selectPart(idx,"marker")});m.addEventListener("mouseenter",()=>{const idx=Number(m.dataset.idx);state.hoverIdx=idx;state.hoverPn=null;refreshHighlights();showMarkerMenu(idx,m)});m.addEventListener("mouseleave",()=>{state.hoverIdx=null;refreshHighlights();hideMarkerMenu()})});refreshHighlights();applyCartShowState()}
+function refreshHighlights(){document.querySelectorAll("#partsTable tbody tr,.card").forEach(r=>{const pn=r.dataset.pn||null,ri=r.dataset.idx?Number(r.dataset.idx):null,fi=r.dataset.firstIdx?Number(r.dataset.firstIdx):null,il=r.dataset.idxList?r.dataset.idxList.split(",").map(v=>Number(v)):[];const act=ri?ri===state.selectedIdx:il.includes(state.selectedIdx)||fi===state.selectedIdx;const hov=state.hoverIdx!=null?(ri?ri===state.hoverIdx:il.includes(state.hoverIdx)||fi===state.hoverIdx):(state.hoverPn&&pn===state.hoverPn);r.classList.toggle("hi",!!(act||hov))});markerLayer.querySelectorAll(".mk").forEach(m=>{const idx=Number(m.dataset.idx),p=partByIdx(idx),pn=p?p.c:null;m.classList.toggle("act",idx===state.selectedIdx);m.classList.toggle("sel",state.selectedIdxs.has(idx));m.classList.toggle("hov",state.hoverIdx!=null?idx===state.hoverIdx:!!(state.hoverPn&&pn===state.hoverPn))})}
+function pulseMarker(idx){const m=markerLayer.querySelector(`.mk[data-idx="${idx}"]`);if(!m)return;m.classList.remove("pulse");void m.offsetWidth;m.classList.add("pulse")}
+function currentSectionCartIdxSet(){return new Set([...state.cart.purchase.values()].filter(r=>r.sectionId===state.sectionId).map(r=>r.idx))}
+function applyCartShowState(){
+  const show=state.cartShowOnScheme;
+  const ids=show?currentSectionCartIdxSet():new Set();
+  markerLayer.querySelectorAll(".mk").forEach(m=>{
+    const idx=Number(m.dataset.idx);
+    m.classList.toggle("cart-show",show&&ids.has(idx));
+  });
+  const legendCart=legendEl?legendEl.querySelector("#legendCart"):null;
+  if(show&&!legendCart&&legendEl){
+    legendEl.insertAdjacentHTML("beforeend",'<span class="lg" id="legendCart"><span class="lg-dot incart"></span>В корзине</span>');
+  }
+  if(!show&&legendCart)legendCart.remove();
+  showCartOnSchemeBtn.classList.toggle("active",show);
+  showCartOnSchemeBtn.textContent=show?"Отключить отображение позиций из корзины":"Показать позиции из корзины на графике";
+}
+function showCartOnScheme(){
+  if(state.cartShowOnScheme){
+    state.cartShowOnScheme=false;
+    applyCartShowState();
+    return;
+  }
+  const ids=currentSectionCartIdxSet();
+  if(!ids.size){
+    toast("Для текущей вкладки в корзине позиций нет.");
+    return;
+  }
+  state.cartShowOnScheme=true;
+  applyCartShowState();
+  ids.forEach(idx=>pulseMarker(idx));
+}
+function renderDecision(){const cw=WAREHOUSES.find(w=>w.id===state.warehouseId);myWarehouseName.textContent=cw?cw.label:"-";const g=selectedGroup();if(!g){selectedPartInfo.textContent="Ничего не выбрано";myAvail.textContent="-";myReserve.textContent="-";myTransit.textContent="-";if(myWhRepl)myWhRepl.innerHTML="";stockTabCurrent.textContent="Текущий склад (-)";stockTabOthers.textContent="Другие склады (-)";otherWh.innerHTML='<tr><td class="empty" colspan="4">Других складов нет.</td></tr>';renderStockView();return}
+selectedPartInfo.textContent=`${g.pn} · ${g.name} · ΣQTY=${g.qty}`;myAvail.textContent=g.summary.avail;myReserve.textContent=g.summary.reserve;myTransit.textContent=g.summary.transit;
+const repl=REPLACEMENTS[g.pn]||[];let hasRepl=false,otherAvail=0;
+const curRepl=(cw?repl.filter(r=>whMatch(r.wh,cw)):[]).filter(r=>Number(r.avail)>0||Number(r.reserve)>0||Number(r.transit)>0);
+if(myWhRepl)myWhRepl.innerHTML=curRepl.map(r=>`<tr class="repl-row"><td class="wh-cell">Аналог: ${r.pn}<span class="rname">${r.name}</span></td><td class="num">${r.avail}</td><td class="num">${r.reserve}</td><td class="num">${r.transit}</td></tr>`).join("");
+const whRows=WAREHOUSES.filter(w=>w.id!==state.warehouseId).map(w=>{const st=stockFor(g.rows[0],w.id),s={avail:st.avail,reserve:st.reserve,transit:st.transit};otherAvail+=s.avail;const wr=repl.filter(r=>whMatch(r.wh,w));if(wr.length)hasRepl=true;const rows=[`<tr><td class="wh-cell"><b>${w.label}</b></td><td class="num">${s.avail}</td><td class="num">${s.reserve}</td><td class="num">${s.transit}</td></tr>`];wr.forEach(r=>rows.push(`<tr class="repl-row"><td class="wh-cell">Аналог: ${r.pn}<span class="rname">${r.name}</span></td><td class="num">${r.avail}</td><td class="num">${r.reserve}</td><td class="num">${r.transit}</td></tr>`));return rows.join("")});
+stockTabCurrent.textContent=`Текущий склад (${g.summary.avail})`;stockTabOthers.textContent=`Другие склады (${otherAvail})`;
+if(!whRows.length){otherWh.innerHTML='<tr><td class="empty" colspan="4">Других складов нет.</td></tr>';renderStockView();return}
+otherWh.innerHTML=`${whRows.join("")}${hasRepl?"":'<tr><td class="empty" colspan="4">Для выбранной PN аналогов нет.</td></tr>'}`;renderStockView()}
+function renderBulk(){const c=state.selectedIdxs.size;bulkBar.classList.toggle("open",c>0);bulkCount.textContent=`Отмечено: ${c}`}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function applyStage(){stageScene.style.transform=`translate(${state.stage.x}px, ${state.stage.y}px) scale(${state.stage.zoom})`}
+function fitStage(){const vw=stageViewport.clientWidth,vh=stageViewport.clientHeight;if(!state.stage.w||!state.stage.h||!vw||!vh)return;const s=Math.max(.45,Math.min(2.8,Math.min(vw/state.stage.w,vh/state.stage.h)*.95));state.stage.zoom=s;state.stage.x=(vw-state.stage.w*s)/2;state.stage.y=(vh-state.stage.h*s)/2;applyStage()}
+function zoomAt(f,cx,cy){const r=stageViewport.getBoundingClientRect(),px=cx-r.left,py=cy-r.top,pz=state.stage.zoom,nz=clamp(pz*f,.45,3);if(nz===pz)return;const wx=(px-state.stage.x)/pz,wy=(py-state.stage.y)/pz;state.stage.zoom=nz;state.stage.x=px-wx*nz;state.stage.y=py-wy*nz;applyStage()}
+function bindStage(){stageViewport.addEventListener("wheel",e=>{hideMarkerMenu();e.preventDefault();zoomAt(e.deltaY<0?1.08:.92,e.clientX,e.clientY)},{passive:false});stageViewport.addEventListener("pointerdown",e=>{if(e.target.closest(".mk"))return;hideMarkerMenu();state.stage.drag=true;state.stage.dx=e.clientX;state.stage.dy=e.clientY;state.stage.ox=state.stage.x;state.stage.oy=state.stage.y;stageViewport.classList.add("drag")});window.addEventListener("pointermove",e=>{if(!state.stage.drag)return;state.stage.x=state.stage.ox+(e.clientX-state.stage.dx);state.stage.y=state.stage.oy+(e.clientY-state.stage.dy);applyStage()});window.addEventListener("pointerup",()=>{state.stage.drag=false;stageViewport.classList.remove("drag")});document.getElementById("zoomIn").addEventListener("click",()=>{hideMarkerMenu();const r=stageViewport.getBoundingClientRect();zoomAt(1.12,r.left+r.width/2,r.top+r.height/2)});document.getElementById("zoomOut").addEventListener("click",()=>{hideMarkerMenu();const r=stageViewport.getBoundingClientRect();zoomAt(.88,r.left+r.width/2,r.top+r.height/2)});document.getElementById("resetPan").addEventListener("click",()=>{hideMarkerMenu();fitStage()})}
+function scrollToPartRow(i){const host=document.querySelector(".left .list");if(!host)return;let row=partsTable.querySelector(`tr[data-idx="${i}"]`);if(!row)row=partsTable.querySelector(`tr[data-first-idx="${i}"]`);if(!row){row=[...partsTable.querySelectorAll("tr[data-idx-list]")].find(r=>(r.dataset.idxList||"").split(",").map(v=>Number(v)).includes(i))||null}if(row)row.scrollIntoView({block:"nearest"})}
+function selectPart(i,src="table"){if(!Number.isFinite(i))return;hideMarkerMenu();state.selectedIdx=i;if(src==="marker"){const p=partByIdx(i);if(p)state.expandedPns.add(p.c);renderList()}renderDecision();refreshHighlights();pulseMarker(i);scrollToPartRow(i)}
+function renderSectionMeta(){const s=currentSection();stageTitle.textContent=s.title;stageSub.textContent=s.subtitle}
+function loadImageAndMarkers(){const s=currentSection();stageImage.src=s.img;stageImage.onload=()=>{state.stage.w=stageImage.naturalWidth||1200;state.stage.h=stageImage.naturalHeight||900;stageScene.style.width=`${state.stage.w}px`;stageScene.style.height=`${state.stage.h}px`;markerLayer.style.width=`${state.stage.w}px`;markerLayer.style.height=`${state.stage.h}px`;fitStage()};stageImage.onerror=()=>{toast("Схема недоступна (кэш списка продолжает работать).")};renderMarkers()}
+function updateCache(){const d=new Date();cacheState.textContent=`Кэш узла обновлен: ${d.toLocaleString("ru-RU")}`;try{localStorage.setItem("catalog-cache-v2",JSON.stringify({ts:d.getTime(),catalog:BASE_CATALOG}))}catch(_){}}
+function rerender(){renderSectionMeta();renderList();renderMarkers();renderDecision();renderBulk()}
+function loadSection(id){state.sectionId=id;state.search="";searchInput.value="";state.quick="all";state.hoverIdx=null;state.hoverPn=null;state.expandedPns.clear();state.selectedIdxs.clear();state.selectedIdx=allParts()[0]?.idx??null;loadImageAndMarkers();updateCache();rerender();syncTabsActive()}
+function bindUi(){
+  searchInput.addEventListener("input",e=>{
+    state.search=e.target.value.trim().toLowerCase();
+    renderList();
+    renderBulk();
+  });
+  myWarehouseEl.addEventListener("change",()=>{
+    state.warehouseId=myWarehouseEl.value;
+    rerender();
+  });
+  quickFiltersEl.querySelectorAll("[data-qf]").forEach(b=>b.addEventListener("click",()=>{
+    state.quick=b.dataset.qf;
+    renderList();
+    renderBulk();
+  }));
+  stockTabCurrent.addEventListener("click",()=>{
+    state.stockView="current";
+    renderStockView();
+  });
+  stockTabOthers.addEventListener("click",()=>{
+    state.stockView="others";
+    renderStockView();
+  });
+  showCartOnSchemeBtn.addEventListener("click",showCartOnScheme);
+  document.getElementById("btnAddSelected").addEventListener("click",()=>{
+    if(!state.selectedIdxs.size)return;
+    const ids=[...state.selectedIdxs];
+    const added=addToCart("purchase",ids);
+    const already=ids.length-added;
+    state.selectedIdxs.clear();
+    renderList();
+    renderBulk();
+    if(added===0){
+      toast("Выбранные позиции уже в корзине.");
+      return;
+    }
+    toast(already>0?`В корзину: ${added} поз. (${already} уже в корзине).`:`В корзину: ${added} поз.`);
+  });
+  document.getElementById("btnClearSelected").addEventListener("click",()=>{
+    state.selectedIdxs.clear();
+    renderList();
+    renderBulk();
+  });
+  window.addEventListener("resize",()=>{
+    if(state.stage.w>1&&state.stage.h>1)fitStage();
+  });
+}
+function init(){renderTabs();renderWarehouses();bindUi();bindStage();renderCart();loadSection(state.sectionId)}
+init();
+</script>
+</body>
+</html>
+
+
